@@ -1,0 +1,108 @@
+---
+import * as LucideIcons from 'lucide-react';
+const { Phone, MapPin, Mail, Clock, Camera, Share2, Video } = LucideIcons as any;
+---
+
+<footer class="bg-white border-t border-slate-100 pt-24 pb-12">
+  <div class="container mx-auto px-8 md:px-12 lg:px-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
+      {/* Brand */}
+      <div class="space-y-8">
+        <a href="/" class="flex items-center group">
+          <img 
+            src="/assets/logotype.svg" 
+            alt="Akshay Classes" 
+            class="h-10 w-auto object-contain"
+          />
+        </a>
+        <p class="text-slate-500 leading-relaxed font-light">
+          Redefining academic excellence through personalized attention and modern pedagogical approaches.
+        </p>
+        <div class="flex gap-4">
+          <a href="#" class="w-12 h-12 glass-card flex items-center justify-center text-slate-400 hover:text-primary-500 hover:border-primary-200 transition-all">
+            <Camera size={20} />
+          </a>
+          <a href="#" class="w-12 h-12 glass-card flex items-center justify-center text-slate-400 hover:text-primary-500 hover:border-primary-200 transition-all">
+            <Share2 size={20} />
+          </a>
+          <a href="#" class="w-12 h-12 glass-card flex items-center justify-center text-slate-400 hover:text-primary-500 hover:border-primary-200 transition-all">
+            <Video size={20} />
+          </a>
+        </div>
+      </div>
+
+      {/* Navigation */}
+      <div>
+        <h4 class="font-bold text-slate-900 mb-8 uppercase text-[10px] tracking-[0.2em]">Navigation</h4>
+        <ul class="space-y-5">
+          <li><a href="#why-us" class="text-slate-500 hover:text-primary-500 transition-colors text-sm font-medium uppercase tracking-wider">About Us</a></li>
+          <li><a href="#courses" class="text-slate-500 hover:text-primary-500 transition-colors text-sm font-medium uppercase tracking-wider">Courses</a></li>
+          <li><a href="#results" class="text-slate-500 hover:text-primary-500 transition-colors text-sm font-medium uppercase tracking-wider">Results</a></li>
+          <li><a href="#contact" class="text-slate-500 hover:text-primary-500 transition-colors text-sm font-medium uppercase tracking-wider">Contact</a></li>
+        </ul>
+      </div>
+
+      {/* Contact Info */}
+      <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div>
+          <h4 class="font-bold text-slate-900 mb-8 uppercase text-[10px] tracking-[0.2em]">Contact</h4>
+          <ul class="space-y-6">
+            <li class="flex gap-4 text-slate-600 items-center">
+              <div class="w-10 h-10 bg-primary-50 rounded-lg flex items-center justify-center text-primary-500">
+                <Phone size={18} />
+              </div>
+              <a href="tel:+917733081208" class="font-bold text-slate-900 hover:text-primary-500">+91 77330 81208</a>
+            </li>
+            <li class="flex gap-4 text-slate-600 items-center">
+              <div class="w-10 h-10 bg-primary-50 rounded-lg flex items-center justify-center text-primary-500">
+                <Mail size={18} />
+              </div>
+              <a href="mailto:info@akshayclasses.com" class="font-bold text-slate-900 hover:text-primary-500">info@akshayclasses.com</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-900 mb-8 uppercase text-[10px] tracking-[0.2em]">Location</h4>
+          <li class="flex gap-4 text-slate-600 list-none">
+            <div class="w-10 h-10 bg-primary-50 rounded-lg flex items-center justify-center text-primary-500 shrink-0">
+              <MapPin size={18} />
+            </div>
+            <span class="text-sm leading-relaxed text-slate-500 font-medium">
+              Shop No. 1, Shree Laxman Villa,<br />
+              Plot No. 44, Sector 4,<br />
+              Kharghar - 410210
+            </span>
+          </li>
+        </div>
+      </div>
+    </div>
+
+    {/* Map Embed */}
+    <div class="w-full h-56 glass-card mb-16 overflow-hidden border-white group relative">
+       <iframe 
+         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.6033146494793!2d73.0601463!3d19.0310829!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c396705e5fe1%3A0x9c7d54507ddc20e!2sAkshay%20Classes!5e0!3m2!1sen!2sin!4v1717977000000!5m2!1sen!2sin" 
+         class="w-full h-full border-0 opacity-40 grayscale group-hover:grayscale-0 transition-all duration-700 pointer-events-none"
+         allowfullscreen="" 
+         loading="lazy" 
+         referrerpolicy="no-referrer-when-downgrade">
+       </iframe>
+       <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div class="glass-card px-8 py-3 shadow-2xl border-white/60 flex items-center gap-3">
+            <MapPin size={18} class="text-primary-500" />
+            <span class="text-sm font-bold text-slate-900 uppercase tracking-widest">Find Us on Map</span>
+          </div>
+       </div>
+       <a href="https://maps.app.goo.gl/t3Ns71E9xsJsKKLBA" target="_blank" class="absolute inset-0 z-10"></a>
+    </div>
+
+    <div class="border-t border-slate-100 pt-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <p class="text-slate-400 text-[10px] font-bold uppercase tracking-widest">
+        © 2026 Akshay Classes. Excellence in Education.
+      </p>
+      <div class="flex gap-8 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+        <a href="#" class="hover:text-primary-500 transition-colors">Privacy</a>
+        <a href="#" class="hover:text-primary-500 transition-colors">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>

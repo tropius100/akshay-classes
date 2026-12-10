@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --color-primary-50: #f0f4ff;
+  --color-primary-100: #e0e9fe;
+  --color-primary-200: #c2d4fe;
+  --color-primary-300: #93b3fd;
+  --color-primary-400: #3F6BD1; /* Requested: 3F6BD1 */
+  --color-primary-500: #11388F; /* Requested: 11388F */
+  --color-primary-600: #00174C; /* Requested: 00174C */
+  --color-primary-700: #00123d;
+  --color-primary-800: #000d2b;
+  --color-primary-900: #00081a;
+  --color-primary-950: #00040d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-body bg-slate-50 text-[#1C1D1F];
+  }
+  h1 {
+    @apply font-heading font-bold text-4xl md:text-5xl lg:text-6xl;
+  }
+  h2 {
+    @apply font-heading font-bold text-3xl md:text-4xl;
+  }
+  h3, h4, h5, h6 {
+    @apply font-heading font-bold;
+  }
+}
+
+.glass-card {
+  @apply bg-white/40 backdrop-blur-xl border border-white/40 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-2xl;
+}
+
+.glass-navbar {
+  @apply bg-white/60 backdrop-blur-lg border-b border-white/20;
+}
+
+.mesh-gradient {
+  background-color: #f8fafc;
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(224, 64%, 53%, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, hsla(224, 64%, 53%, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, hsla(224, 64%, 53%, 0.05) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, hsla(224, 64%, 53%, 0.1) 0px, transparent 50%);
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-primary-400;
+}
+
+/* Seamless infinite scroll for reviews ticker */
+@keyframes scroll-seamless {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll-seamless {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-scroll-seamless {
+    animation: scroll-seamless 40s linear infinite;
+  }
+}
+
+.animate-scroll-seamless:hover {
+  animation-play-state: paused;
+}
+seamless:hover {
+  animation-play-state: paused;
+}

@@ -1,11 +1,35 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Navbar from '../components/react/Navbar';
+import Hero from '../components/react/Hero';
+import Features from '../components/react/Features';
+import Comparison from '../components/react/Comparison';
+import Results from '../components/react/Results';
+import Courses from '../components/react/Courses';
+import CTA from '../components/react/CTA';
+import Footer from '../components/Footer.astro';
+import * as LucideIcons from 'lucide-react';
+const { MessageCircle } = LucideIcons as any;
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Akshay Classes | Build Foundations. Be Limitless.">
+	<Navbar client:load />
+	<main>
+		<Hero client:load />
+		<Features client:visible />
+		<Comparison client:visible />
+		<Results client:visible />
+		<Courses client:visible />
+		<CTA client:visible />
+	</main>
+	<Footer />
+
+	{/* Floating WhatsApp CTA for Mobile */}
+	<a
+		href="https://wa.me/917733081208"
+		class="fixed bottom-6 right-6 z-40 bg-green-500 text-white p-4 rounded-full shadow-2xl md:hidden hover:scale-110 transition-transform active:scale-95"
+		aria-label="Contact on WhatsApp"
+	>
+		<MessageCircle size={32} />
+	</a>
 </Layout>
