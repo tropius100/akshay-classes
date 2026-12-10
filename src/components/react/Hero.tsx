@@ -37,17 +37,13 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="font-heading text-4xl md:text-6xl lg:text-7xl font-bold text-center leading-[1.1] mb-6 text-balance text-slate-900"
+          className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-center leading-[1.15] md:leading-[1.1] mb-6 text-balance text-slate-900"
         >
-          {" "}
-          <span className="inline-flex items-center gap-3">
-            Preparing
-            <span className="inline-flex items-center justify-center w-10 h-10 md:w-14 md:h-14 rounded-full bg-primary-100/50 border border-primary-200">
-              <GraduationCap className="w-5 h-5 md:w-7 md:h-7 text-primary-500" />
-            </span>
-            Students
+          Preparing{" "}
+          <span className="inline-flex items-center justify-center align-middle mx-1 md:mx-2 w-9 h-9 sm:w-11 sm:h-11 md:w-14 md:h-14 rounded-full bg-primary-100/50 border border-primary-200 -translate-y-0.5">
+            <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 md:w-7 md:h-7 text-primary-500" />
           </span>{" "}
-          for Academic Excellence
+          Students for Academic Excellence
         </motion.h1>
 
         {/* Sub-headline */}
