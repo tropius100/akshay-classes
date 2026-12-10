@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import * as LucideIcons from 'lucide-react';
-const { Menu, X, Phone } = LucideIcons as any;
+const { Menu, X, Phone, Megaphone } = LucideIcons as any;
 import { motion, AnimatePresence } from 'framer-motion';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -29,12 +29,20 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav
-      className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
-        scrolled ? 'glass-navbar py-3' : 'bg-transparent py-6'
-      )}
-    >
+    <header className="fixed top-0 left-0 right-0 z-50">
+      <a
+        href="#contact"
+        className="flex items-center justify-center gap-2.5 bg-yellow-400 text-black px-4 py-2.5 sm:py-3 text-sm sm:text-base font-bold tracking-wide hover:bg-yellow-300 transition-colors"
+      >
+        <Megaphone size={18} className="shrink-0 text-black" />
+        <span>Admissions Now Open</span>
+      </a>
+      <nav
+        className={cn(
+          'transition-all duration-500',
+          scrolled ? 'glass-navbar py-3' : 'bg-transparent py-5'
+        )}
+      >
       <div className="container mx-auto px-8 md:px-12 lg:px-16">
         <div className="flex items-center justify-between">
           <a href="/" className="flex items-center group">
@@ -113,6 +121,7 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+      </nav>
+    </header>
   );
 }

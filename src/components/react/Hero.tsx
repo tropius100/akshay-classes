@@ -4,16 +4,46 @@ import { Phone, Star, GraduationCap, ArrowRight, CheckCircle } from 'lucide-reac
 import { cn } from '@/lib/utils';
 
 const reviews = [
-  { name: "Rahul Sharma", rating: 5, text: "Akshay Sir's teaching method is unique. My son's score in Maths improved from 65% to 92% within a year." },
-  { name: "Priya Patil", rating: 5, text: "Personal attention is really what sets them apart. Best coaching classes in Kharghar for engineering subjects." },
-  { name: "Sandeep Gupta", rating: 5, text: "Small batches help in clearing doubts instantly. Highly recommended for 10th and 12th boards." },
-  { name: "Anita Desai", rating: 5, text: "Conceptual clarity is prioritized here. My daughter is now much more confident in Science." },
-  { name: "Vikram Singh", rating: 5, text: "Excellent faculty and structured learning path. The progress tracking is very helpful for parents." }
+  {
+    name: "Nikhil Gupta",
+    rating: 5,
+    text: "I completed my 10th from Akshay Classes and got good grades. Akshay sir is very friendly and supportive, and creates a positive and joyful environment for his students. His guidance and motivation played an important role in improving my grades and boosting my confidence. Highly recommended."
+  },
+  {
+    name: "Shubhangi Nakhawa",
+    rating: 5,
+    text: "As a parent, I am very happy with Akshay Classes. My child's confidence, discipline, and academic performance improved greatly. Akshay Sir is friendly, supportive, and teaches very well. Highly recommended!"
+  },
+  {
+    name: "Tanish Nakhawa",
+    rating: 5,
+    text: "I completed my 10th standard at Akshay Classes and scored good marks. Akshay Sir is very friendly, teaches excellently, and always supports students. Highly recommended!"
+  },
+  {
+    name: "Aayush Jadhav",
+    rating: 5,
+    text: "I have been studying from past 4 years at Akshay classes, it has been a very memorable moment in my life. Akshay sir taught how to study with various strategies. Even I cleared my 10th grade with good marks. Sir always teaches from the basics."
+  },
+  {
+    name: "Kapilkumar T",
+    rating: 5,
+    text: "Akshay classes has the right batch size and mentoring for students. Akshay Sir has excellent teaching skills and immense knowledge, Sir has the ability to boost confidence and instill self belief in the students. As a parent we are happy to see our son's progress."
+  },
+  {
+    name: "Sumedh Sonavane",
+    rating: 5,
+    text: "Amazing teaching and a friendly environment. The concepts are explained clearly. I have been attending these classes for many years and my academic scores have improved. Whenever I have doubts, they are explained patiently. Highly recommended!!"
+  },
+  {
+    name: "Sujata Sonavane",
+    rating: 5,
+    text: "A wonderful learning environment. My child's confidence and academic performance have improved. Excellent guidance, teaching is clear, engaging and supportive."
+  }
 ];
 
 export default function Hero() {
   return (
-    <section className="pt-32 pb-12 px-6 overflow-hidden mesh-gradient min-h-[90vh] flex flex-col justify-center">
+    <section className="pt-40 sm:pt-44 pb-12 px-6 overflow-hidden mesh-gradient min-h-[90vh] flex flex-col justify-center">
       <div className="container mx-auto max-w-5xl">
         {/* Trust Metrics */}
         <motion.div
@@ -133,12 +163,12 @@ export default function Hero() {
               <div className="w-px h-10 bg-slate-200 hidden sm:block" />
               <div className="text-left">
                 <div className="text-2xl font-bold text-slate-900">150+</div>
-                <div className="text-xs font-bold text-slate-400 uppercase tracking-widest">Verified Reviews</div>
+                <div className="text-xs font-bold text-slate-400 uppercase tracking-widest">Satisfied Parents</div>
               </div>
             </div>
             
             <a 
-              href="https://www.google.com/search?q=Akshay+Classes+Kharghar#lrd=0x3be7c1e55d677d27:0x5d46101d24c08e50,1"
+              href="https://www.google.com/search?q=Akshay+Classes+Kharghar&oq=akshay&ie=UTF-8#lrd=0x3be7c396705e5fe1:0x9c7d54507ddc20e,1,,,,"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-primary-500 font-bold hover:text-primary-600 transition-colors group"
@@ -154,16 +184,18 @@ export default function Hero() {
 
 function ReviewCard({ review }: { review: typeof reviews[0] }) {
   return (
-    <div className="inline-block w-[350px] p-6 glass-card border border-white/50 bg-white/30 backdrop-blur-md shrink-0">
-      <div className="flex items-center gap-1 mb-3 text-yellow-500">
-        {[...Array(review.rating)].map((_, i) => (
-          <Star key={i} size={14} fill="currentColor" />
-        ))}
-        <span className="ml-2 text-xs font-bold text-slate-400 uppercase tracking-tighter">Google Review</span>
+    <div className="flex flex-col justify-between w-[320px] sm:w-[370px] p-6 glass-card border border-white/50 bg-white/30 backdrop-blur-md shrink-0">
+      <div>
+        <div className="flex items-center gap-1 mb-3 text-yellow-500">
+          {[...Array(review.rating)].map((_, i) => (
+            <Star key={i} size={14} fill="currentColor" />
+          ))}
+          <span className="ml-2 text-xs font-bold text-slate-400 uppercase tracking-tighter">Google Review</span>
+        </div>
+        <p className="text-slate-700 text-sm whitespace-normal leading-relaxed mb-4 font-light italic">
+          "{review.text}"
+        </p>
       </div>
-      <p className="text-slate-700 text-sm whitespace-normal leading-relaxed mb-4 font-light italic">
-        "{review.text}"
-      </p>
       <div className="flex items-center gap-3">
         <div className="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center text-primary-600 font-bold text-xs border border-primary-200">
           {review.name.charAt(0)}
