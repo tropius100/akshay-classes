@@ -43,7 +43,7 @@ export default function Navbar() {
           scrolled ? 'glass-navbar py-3' : 'bg-transparent py-5'
         )}
       >
-      <div className="container mx-auto px-8 md:px-12 lg:px-16">
+      <div className="container mx-auto px-4 sm:px-8 md:px-12 lg:px-16">
         <div className="flex items-center justify-between">
           <a href="/" className="flex items-center group">
             <img 
@@ -66,7 +66,7 @@ export default function Navbar() {
             ))}
             <a
               href="#contact"
-              className="bg-primary-500 text-white px-7 py-3 rounded-xl text-sm font-bold hover:bg-primary-600 transition-all shadow-lg shadow-primary-500/20 active:scale-95"
+              className="bg-primary-500 text-white px-7 py-3 rounded-full text-sm font-bold hover:bg-primary-600 transition-all shadow-lg shadow-primary-500/20 hover:-translate-y-0.5 active:scale-95"
             >
               Enroll Now
             </a>
@@ -74,7 +74,7 @@ export default function Navbar() {
 
           {/* Mobile Menu Toggle */}
           <button
-            className="md:hidden p-2 text-slate-900 glass-card"
+            className="md:hidden p-2 text-slate-900 glass-card rounded-xl"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >
@@ -106,13 +106,14 @@ export default function Navbar() {
               <div className="flex flex-col gap-3 pt-2">
                 <a
                   href="tel:+917733081208"
-                  className="flex items-center justify-center gap-2 bg-gray-100 text-gray-900 py-3 rounded-xl font-bold"
+                  className="flex items-center justify-center gap-2 bg-gray-100 text-gray-900 py-3 px-6 rounded-full font-bold"
                 >
                   <Phone size={18} /> Call Now
                 </a>
                 <a
                   href="#contact"
-                  className="flex items-center justify-center gap-2 bg-primary-600 text-white py-3 rounded-xl font-bold shadow-lg"
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center justify-center gap-2 bg-primary-500 text-white py-3 px-6 rounded-full font-bold shadow-lg shadow-primary-500/20"
                 >
                   Book Free Trial
                 </a>

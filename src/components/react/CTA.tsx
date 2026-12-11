@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import * as LucideIcons from 'lucide-react';
-const { Phone, Send, MessageSquare, CheckCircle2, AlertCircle, Loader2 } = LucideIcons as any;
+const { Phone, Send, MessageSquare, CheckCircle2, AlertCircle, Loader2, ChevronDown } = LucideIcons as any;
 import { motion } from 'framer-motion';
 
 const GOOGLE_SCRIPT_URL =
@@ -66,48 +66,48 @@ export default function CTA() {
         <div className="absolute bottom-[10%] right-[5%] w-[30rem] h-[30rem] bg-primary-500/10 rounded-full blur-[100px]" />
       </div>
 
-      <div className="container mx-auto px-8 md:px-12 lg:px-16 relative z-10">
+      <div className="container mx-auto px-3 sm:px-8 md:px-12 lg:px-16 relative z-10">
         <div className="glass-card overflow-hidden flex flex-col lg:flex-row border-white/40">
           {/* Left: Callback Info */}
-          <div className="lg:w-2/5 bg-white/20 p-12 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-white/40">
-            <h2 className="mb-8 leading-tight text-slate-900">
+          <div className="lg:w-2/5 bg-white/20 p-5 sm:p-10 lg:p-12 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-white/40">
+            <h2 className="text-xl min-[360px]:text-2xl sm:text-3xl md:text-4xl text-center lg:text-left mb-4 sm:mb-8 leading-tight text-slate-900 text-balance break-words">
               Start Your Academic Transformation
             </h2>
-            <p className="text-slate-600 mb-10 leading-relaxed text-lg font-light">
+            <p className="text-slate-600 mb-7 sm:mb-10 leading-relaxed text-sm min-[360px]:text-base sm:text-lg font-light text-center lg:text-left">
               Join Akshay Classes today and secure a future built on strong foundations and expert guidance.
             </p>
             
-            <div className="space-y-8">
-              <a href="tel:+917733081208" className="flex items-center gap-5 group">
-                <div className="w-14 h-14 bg-primary-500 text-white rounded-2xl flex items-center justify-center group-hover:scale-110 transition-all shadow-xl shadow-primary-500/20">
-                  <Phone size={24} />
+            <div className="space-y-5 sm:space-y-8 w-fit max-w-full mx-auto lg:mx-0 lg:w-full">
+              <a href="tel:+917733081208" className="flex items-center gap-3.5 sm:gap-5 group">
+                <div className="w-11 h-11 sm:w-14 sm:h-14 shrink-0 bg-primary-500 text-white rounded-2xl flex items-center justify-center group-hover:scale-110 transition-all shadow-xl shadow-primary-500/20">
+                  <Phone size={20} className="sm:w-6 sm:h-6" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em] mb-1">Direct Line</div>
-                  <div className="text-xl font-bold text-slate-900 tracking-tight">+91 77330 81208</div>
+                  <div className="text-base min-[360px]:text-lg sm:text-xl font-bold text-slate-900 tracking-tight whitespace-nowrap">+91 77330 81208</div>
                 </div>
               </a>
 
-              <a href="https://wa.me/917733081208" className="flex items-center gap-5 group">
-                <div className="w-14 h-14 bg-green-500 text-white rounded-2xl flex items-center justify-center group-hover:scale-110 transition-all shadow-xl shadow-green-500/20">
-                  <MessageSquare size={24} />
+              <a href="https://wa.me/917733081208" className="flex items-center gap-3.5 sm:gap-5 group">
+                <div className="w-11 h-11 sm:w-14 sm:h-14 shrink-0 bg-green-500 text-white rounded-2xl flex items-center justify-center group-hover:scale-110 transition-all shadow-xl shadow-green-500/20">
+                  <MessageSquare size={20} className="sm:w-6 sm:h-6" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em] mb-1">WhatsApp</div>
-                  <div className="text-xl font-bold text-slate-900 tracking-tight">Quick Inquiry</div>
+                  <div className="text-base min-[360px]:text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Quick Inquiry</div>
                 </div>
               </a>
             </div>
 
-            <div className="mt-12 pt-8 border-t border-slate-200/50">
+            <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-slate-200/50 text-center lg:text-left">
                 <div className="text-[10px] font-bold text-primary-500 uppercase tracking-widest mb-2">Availability</div>
-                <div className="text-slate-700 font-bold">Morning & Evening Batches</div>
+                <div className="text-sm sm:text-base text-slate-700 font-bold">Morning & Evening Batches</div>
             </div>
           </div>
 
           {/* Right: Short Form */}
-          <div className="lg:w-3/5 p-12 bg-white/40">
-            <h3 className="text-xl font-bold text-slate-900 mb-8 uppercase tracking-widest">Request Callback</h3>
+          <div className="lg:w-3/5 p-5 sm:p-10 lg:p-12 bg-white/40">
+            <h3 className="text-base min-[360px]:text-lg sm:text-xl font-bold text-slate-900 mb-6 sm:mb-8 uppercase tracking-wider sm:tracking-widest text-center lg:text-left">Request Callback</h3>
             <form className="space-y-6" onSubmit={handleSubmit}>
               {/* Honeypot checkbox for bot protection */}
               <div className="sr-only" aria-hidden="true">
@@ -129,7 +129,7 @@ export default function CTA() {
                     name="Student Name"
                     required
                     placeholder="E.g. John Doe"
-                    className="w-full px-5 py-4 bg-white/50 border border-white/60 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all placeholder:text-slate-300"
+                    className="w-full px-4 sm:px-5 py-3.5 sm:py-4 bg-white/85 border border-slate-300 rounded-2xl text-slate-900 placeholder:text-slate-400 hover:border-slate-400 focus:bg-white focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/30 transition-all"
                   />
                 </div>
                 <div className="space-y-2">
@@ -139,25 +139,28 @@ export default function CTA() {
                     name="Contact Number"
                     required
                     placeholder="XXXXX XXXXX"
-                    className="w-full px-5 py-4 bg-white/50 border border-white/60 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all placeholder:text-slate-300"
+                    className="w-full px-4 sm:px-5 py-3.5 sm:py-4 bg-white/85 border border-slate-300 rounded-2xl text-slate-900 placeholder:text-slate-400 hover:border-slate-400 focus:bg-white focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/30 transition-all"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
                 <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider ml-1">Academic Interest</label>
-                <select
-                  name="Academic Interest"
-                  required
-                  defaultValue=""
-                  className="w-full px-5 py-4 bg-white/50 border border-white/60 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all appearance-none text-slate-600"
-                >
-                  <option value="" disabled>Select Grade/Class</option>
-                  <option>Classes 6th - 10th</option>
-                  <option>Classes 11th - 12th</option>
-                  <option>Engineering Programs</option>
-                  <option>Olympiad / NTSE</option>
-                </select>
+                <div className="relative">
+                  <select
+                    name="Academic Interest"
+                    required
+                    defaultValue=""
+                    className="w-full px-4 sm:px-5 py-3.5 sm:py-4 pr-12 bg-white/85 border border-slate-300 rounded-2xl hover:border-slate-400 focus:bg-white focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/30 transition-all appearance-none text-slate-700"
+                  >
+                    <option value="" disabled>Select Grade/Class</option>
+                    <option>Classes 6th - 10th</option>
+                    <option>Classes 11th - 12th</option>
+                    <option>Engineering Programs</option>
+                    <option>Olympiad / NTSE</option>
+                  </select>
+                  <ChevronDown size={18} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500" />
+                </div>
               </div>
 
               {status === 'success' && (
@@ -177,15 +180,15 @@ export default function CTA() {
               <button 
                 type="submit"
                 disabled={status === 'submitting'}
-                className="w-full bg-primary-500 text-white py-4 rounded-2xl text-lg font-bold hover:bg-primary-600 disabled:opacity-70 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-3 shadow-xl shadow-primary-500/20 group uppercase tracking-widest"
+                className="w-full bg-primary-500 text-white px-4 sm:px-6 py-3.5 sm:py-4 rounded-full text-xs min-[360px]:text-sm sm:text-base md:text-lg font-bold hover:bg-primary-600 disabled:opacity-70 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 sm:gap-3 shadow-xl shadow-primary-500/20 group uppercase tracking-wide min-[360px]:tracking-wider sm:tracking-widest"
               >
                 {status === 'submitting' ? (
                   <>
-                    Submitting... <Loader2 size={20} className="animate-spin" />
+                    <span>Submitting...</span> <Loader2 size={16} className="shrink-0 min-[360px]:w-[18px] min-[360px]:h-[18px] sm:w-5 sm:h-5 animate-spin" />
                   </>
                 ) : (
                   <>
-                    Submit Request <Send size={20} className="group-hover:translate-x-1 transition-transform" />
+                    <span>Submit Request</span> <Send size={16} className="shrink-0 min-[360px]:w-[18px] min-[360px]:h-[18px] sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
                   </>
                 )}
               </button>

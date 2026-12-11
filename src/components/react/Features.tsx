@@ -8,38 +8,97 @@ const features = [
     illustration: (
       <svg viewBox="0 0 600 240" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full" preserveAspectRatio="xMidYMid slice">
         <rect width="600" height="240" fill="#F0F7FF" />
-        {/* Orbits */}
-        <circle cx="300" cy="240" r="180" stroke="#D1E5FF" strokeWidth="1" />
-        <circle cx="300" cy="240" r="120" stroke="#D1E5FF" strokeWidth="1" />
-        <circle cx="300" cy="240" r="60" stroke="#D1E5FF" strokeWidth="1" />
-        
-        {/* Eyeballs on Orbits */}
-        {/* Orbit 180 - Top */}
-        <motion.g animate={{ rotate: [-15, 15, -15] }} style={{ originX: "300px", originY: "240px" }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}>
-          <circle cx="300" cy="60" r="12" fill="white" stroke="#D1E5FF" strokeWidth="1" />
-          <circle cx="300" cy="57" r="5" fill="#3F6BD1" />
-          <circle cx="301" cy="55" r="1.5" fill="white" />
-        </motion.g>
+        <defs>
+          <pattern id="attention-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#DCEBFF" strokeWidth="1" />
+          </pattern>
+        </defs>
+        <rect width="600" height="240" fill="url(#attention-grid)" />
 
-        {/* Orbit 120 - Mid Left */}
-        <motion.g animate={{ rotate: [10, -40, 10] }} style={{ originX: "300px", originY: "240px" }} transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}>
-          <circle cx="300" cy="120" r="10" fill="white" stroke="#D1E5FF" strokeWidth="1" />
-          <circle cx="300" cy="117" r="4.5" fill="#10B981" />
-          <circle cx="301" cy="116" r="1.2" fill="white" />
-        </motion.g>
+        {/* Individual Student Progress Cards */}
+        {[
+          { x: 100, color: "#3F6BD1", bg: "#E0E9FE", barWidth: 68 },
+          { x: 242, color: "#10B981", bg: "#D1FAE5", barWidth: 76 },
+          { x: 384, color: "#6366F1", bg: "#E0E7FF", barWidth: 62 },
+        ].map((student, i) => (
+          <g key={i}>
+            <rect
+              x={student.x}
+              y="54"
+              width="116"
+              height="132"
+              rx="14"
+              fill="white"
+              stroke="#D1E5FF"
+              strokeWidth="1.5"
+            />
+            {/* Student Avatar */}
+            <circle cx={student.x + 58} cy="96" r="18" fill={student.bg} />
+            <circle cx={student.x + 58} cy="91" r="6" fill={student.color} />
+            <path
+              d={`M ${student.x + 46} 107 C ${student.x + 46} 100, ${student.x + 70} 100, ${student.x + 70} 107`}
+              fill={student.color}
+            />
+            {/* Student Name Placeholder */}
+            <rect x={student.x + 30} y="126" width="56" height="6" rx="3" fill="#CBD5E1" />
+            {/* Progress Bar Track */}
+            <rect x={student.x + 18} y="148" width="80" height="8" rx="4" fill="#E2E8F0" />
+            {/* Animated Individual Progress Bar */}
+            <motion.rect
+              x={student.x + 18}
+              y="148"
+              height="8"
+              rx="4"
+              fill={student.color}
+              initial={{ width: 24 }}
+              animate={{ width: [24, student.barWidth, student.barWidth, 24] }}
+              transition={{
+                duration: 4.5,
+                times: [0, 0.45, 0.85, 1],
+                delay: i * 0.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            />
+            {/* Status Indicator */}
+            <circle cx={student.x + 98} cy="72" r="5" fill={student.bg} />
+            <circle cx={student.x + 98} cy="72" r="2.5" fill={student.color} />
+          </g>
+        ))}
 
-        {/* Orbit 120 - Mid Right */}
-        <motion.g animate={{ rotate: [-10, 40, -10] }} style={{ originX: "300px", originY: "240px" }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}>
-          <circle cx="300" cy="120" r="10" fill="white" stroke="#D1E5FF" strokeWidth="1" />
-          <circle cx="300" cy="117" r="4.5" fill="#F59E0B" />
-          <circle cx="301" cy="116" r="1.2" fill="white" />
-        </motion.g>
-
-        {/* Orbit 60 - Inner */}
-        <motion.g animate={{ rotate: [-30, 30, -30] }} style={{ originX: "300px", originY: "240px" }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}>
-          <circle cx="300" cy="180" r="9" fill="white" stroke="#D1E5FF" strokeWidth="1" />
-          <circle cx="300" cy="177" r="4" fill="#6366F1" />
-          <circle cx="301" cy="176" r="1" fill="white" />
+        {/* Sliding Mentor Focus Ring */}
+        <motion.g
+          animate={{ x: [0, 0, 142, 142, 284, 284, 0] }}
+          transition={{
+            duration: 6,
+            times: [0, 0.24, 0.34, 0.58, 0.68, 0.92, 1],
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        >
+          <rect
+            x="96"
+            y="50"
+            width="124"
+            height="140"
+            rx="17"
+            stroke="#3F6BD1"
+            strokeWidth="2.5"
+            fill="#3F6BD1"
+            fillOpacity="0.05"
+          />
+          <circle cx="158" cy="36" r="5" fill="#3F6BD1" />
+          <motion.circle
+            cx="158"
+            cy="36"
+            r="9"
+            stroke="#3F6BD1"
+            strokeWidth="1.5"
+            fill="none"
+            animate={{ scale: [0.8, 1.4, 0.8], opacity: [0.8, 0, 0.8] }}
+            style={{ originX: "158px", originY: "36px" }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+          />
         </motion.g>
       </svg>
     )

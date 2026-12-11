@@ -49,8 +49,45 @@ export default function Comparison() {
           </motion.p>
         </div>
 
-        {/* 2-Column Comparison Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-slate-200 rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
+        {/* Mobile Stacked Comparison Cards */}
+        <div className="md:hidden space-y-6">
+          <div className="rounded-3xl overflow-hidden shadow-xl border border-slate-200 bg-white">
+            <div className="bg-white p-6 border-b border-slate-100 text-center">
+              <h3 className="text-lg font-bold text-slate-400 uppercase tracking-wider">Traditional Institutes</h3>
+            </div>
+            <div className="divide-y divide-slate-100">
+              {comparisonData.map((item, i) => (
+                <div key={i} className="p-5 flex items-start gap-3.5">
+                  <div className="mt-0.5 shrink-0 p-1 bg-slate-50 rounded-full">
+                    <X size={14} className="text-slate-300" />
+                  </div>
+                  <p className="text-slate-500 font-medium text-sm">{item.others}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-3xl overflow-hidden shadow-2xl border border-primary-500/20 bg-white">
+            <div className="bg-primary-500 p-6 text-center relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16 blur-3xl" />
+              <div className="absolute bottom-0 left-0 w-32 h-32 bg-white/10 rounded-full -ml-16 -mb-16 blur-3xl" />
+              <h3 className="text-lg font-bold text-white uppercase tracking-wider relative z-10">Akshay Classes</h3>
+            </div>
+            <div className="divide-y divide-slate-100">
+              {comparisonData.map((item, i) => (
+                <div key={i} className="p-5 flex items-start gap-3.5">
+                  <div className="mt-0.5 shrink-0 p-1 bg-primary-100 rounded-full">
+                    <Check size={14} className="text-primary-600" />
+                  </div>
+                  <p className="text-slate-900 font-bold text-sm">{item.ours}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Desktop 2-Column Comparison Layout */}
+        <div className="hidden md:grid grid-cols-2 gap-px bg-slate-200 rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
           {/* Header */}
           <div className="bg-white p-8 md:p-12 flex flex-col items-center text-center">
             <h3 className="text-2xl font-bold text-slate-400 uppercase tracking-wider">Traditional Institutes</h3>

@@ -49,7 +49,7 @@ function Target({ size, className }: { size: number, className: string }) {
 export default function Courses() {
   return (
     <section id="courses" className="py-24 bg-slate-50">
-      <div className="container mx-auto px-8 md:px-12 lg:px-16">
+      <div className="container mx-auto px-4 sm:px-8 md:px-12 lg:px-16">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <h2 className="mb-6">Courses & Programs</h2>
           <p className="text-lg text-slate-600 font-light">

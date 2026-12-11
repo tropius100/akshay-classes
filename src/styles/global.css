@@ -35,12 +35,14 @@
   }
 }
 
-.glass-card {
-  @apply bg-white/40 backdrop-blur-xl border border-white/40 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-2xl;
-}
+@layer components {
+  .glass-card {
+    @apply bg-white/40 backdrop-blur-xl border border-white/40 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-2xl;
+  }
 
-.glass-navbar {
-  @apply bg-white/60 backdrop-blur-lg border-b border-white/20;
+  .glass-navbar {
+    @apply bg-white/60 backdrop-blur-lg border-b border-white/20;
+  }
 }
 
 .mesh-gradient {

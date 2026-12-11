@@ -50,14 +50,14 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex items-center justify-center gap-4 mb-8 text-sm text-slate-500 font-medium"
+          className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mb-6 sm:mb-8 text-xs sm:text-sm text-slate-500 font-medium"
         >
-          <span className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary-400" />
+          <span className="inline-flex items-center gap-2 whitespace-nowrap">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary-400 shrink-0" />
             {"Akshay Classes"}
           </span>
-          <span className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary-400" />
+          <span className="inline-flex items-center gap-2 whitespace-nowrap">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary-400 shrink-0" />
             {"Kharghar, Sector 4"}
           </span>
         </motion.div>
@@ -97,11 +97,11 @@ export default function Hero() {
             href="#contact"
             className="inline-flex items-center justify-center gap-2 bg-primary-500 text-white px-8 py-4 rounded-full text-base font-bold hover:bg-primary-600 transition-all shadow-xl shadow-primary-500/20 hover:shadow-2xl hover:-translate-y-1"
           >
-            Start Your Journey <ArrowRight size={18} />
+            Enroll Now <ArrowRight size={18} />
           </a>
           <a
             href="tel:+917733081208"
-            className="inline-flex items-center justify-center gap-2 glass-card text-slate-900 px-8 py-4 rounded-full text-base font-bold hover:bg-white/50 transition-all border border-slate-200"
+            className="inline-flex items-center justify-center gap-2 glass-card text-slate-900 px-8 py-4 rounded-full text-base font-bold bg-white/70 hover:bg-white transition-all border border-slate-200 shadow-lg shadow-slate-900/5 hover:-translate-y-1"
           >
             <Phone size={18} /> Book a Call
           </a>
@@ -131,8 +131,8 @@ export default function Hero() {
         </div>
         
         {/* Gradient overlays for the ticker */}
-        <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#f8fafc] to-transparent z-10 pointer-events-none" />
-        <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#f8fafc] to-transparent z-10 pointer-events-none" />
+        <div className="absolute inset-y-0 left-0 w-6 sm:w-16 md:w-32 bg-gradient-to-r from-[#f8fafc] to-transparent z-10 pointer-events-none" />
+        <div className="absolute inset-y-0 right-0 w-6 sm:w-16 md:w-32 bg-gradient-to-l from-[#f8fafc] to-transparent z-10 pointer-events-none" />
       </motion.div>
 
       {/* Trust Footer Section */}
@@ -160,7 +160,7 @@ export default function Hero() {
                 </div>
                 <div className="text-xs font-bold text-slate-400 uppercase tracking-widest">Google Rating</div>
               </div>
-              <div className="w-px h-10 bg-slate-200 hidden sm:block" />
+              <div className="w-px h-10 bg-slate-200" />
               <div className="text-left">
                 <div className="text-2xl font-bold text-slate-900">150+</div>
                 <div className="text-xs font-bold text-slate-400 uppercase tracking-widest">Satisfied Parents</div>
@@ -171,7 +171,7 @@ export default function Hero() {
               href="https://www.google.com/search?q=Akshay+Classes+Kharghar&oq=akshay&ie=UTF-8#lrd=0x3be7c396705e5fe1:0x9c7d54507ddc20e,1,,,,"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-primary-500 font-bold hover:text-primary-600 transition-colors group"
+              className="inline-flex items-center gap-2 text-primary-500 font-bold hover:text-primary-600 transition-colors group whitespace-nowrap shrink-0"
             >
               View All Reviews <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </a>
@@ -184,7 +184,7 @@ export default function Hero() {
 
 function ReviewCard({ review }: { review: typeof reviews[0] }) {
   return (
-    <div className="flex flex-col justify-between w-[320px] sm:w-[370px] p-6 glass-card border border-white/50 bg-white/30 backdrop-blur-md shrink-0">
+    <div className="flex flex-col justify-between w-[272px] min-[360px]:w-[310px] sm:w-[370px] p-5 sm:p-6 glass-card border border-white/50 bg-white/30 backdrop-blur-md shrink-0">
       <div>
         <div className="flex items-center gap-1 mb-3 text-yellow-500">
           {[...Array(review.rating)].map((_, i) => (
